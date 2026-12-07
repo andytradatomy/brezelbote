@@ -4,6 +4,10 @@ export function formatPrice(cents) {
 
 export function boardLines(bakes) {
   return bakes.map((b) =>
-    b.left > 0 ? `${b.name} · ${formatPrice(b.price_cents)} · noch ${b.left}` : `${b.name} · ausverkauft`
+    b.left >= 1 && b.left <= 3
+      ? `${b.name} · ${formatPrice(b.price_cents)} · Fast ausverkauft`
+      : b.left > 0
+        ? `${b.name} · ${formatPrice(b.price_cents)} · noch ${b.left}`
+        : `${b.name} · ausverkauft`
   );
 }
