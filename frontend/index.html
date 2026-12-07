@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="de">
+<head><meta charset="utf-8"><title>Brezelbote</title></head>
+<body>
+<h1>Brezelbote</h1>
+<ul id="board"></ul>
+<script type="module">
+import { boardLines } from "./src/board.js";
+const res = await fetch("/api/bakes/");
+const { bakes } = await res.json();
+document.getElementById("board").innerHTML = boardLines(bakes).map((l) => `<li>${l}</li>`).join("");
+</script>
+</body>
+</html>
