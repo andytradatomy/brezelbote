@@ -23,7 +23,9 @@ def preorders(request):
         customer = str(data["customer"]).strip()
     except (ValueError, KeyError, Bake.DoesNotExist):
         return JsonResponse({"error": "need customer, a known bake and a quantity"}, status=400)
-    if not customer or not 1 <= quantity <= MAX_PREORDER:
+    if not customer:
+        return JsonResponse({"error": "customer is required"}, status=400)
+    if not 1 <= quantity <= MAX_PREORDER:
         return JsonResponse({"error": f"quantity must be 1 to {MAX_PREORDER}"}, status=400)
     order = Preorder.objects.create(customer=customer, bake=bake, quantity=quantity)
     return JsonResponse({"id": order.id, "bake": bake.name, "quantity": quantity}, status=201)
